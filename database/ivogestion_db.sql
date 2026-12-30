@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3307
--- Généré le : mer. 30 déc. 2026 à 15:28
+-- Généré le : mer. 30 déc. 2026 à 15:31
 -- Version du serveur : 11.4.9-MariaDB
 -- Version de PHP : 8.3.28
 
