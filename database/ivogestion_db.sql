@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3307
--- Généré le : jeu. 31 déc. 2026 à 11:14
+-- Généré le : jeu. 31 déc. 2026 à 11:20
 -- Version du serveur : 11.4.9-MariaDB
 -- Version de PHP : 8.3.28
 
@@ -150,6 +150,31 @@ CREATE TABLE IF NOT EXISTS `employees` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `expenses`
+--
+
+DROP TABLE IF EXISTS `expenses`;
+CREATE TABLE IF NOT EXISTS `expenses` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_id` bigint(20) UNSIGNED NOT NULL,
+  `date_depense` date NOT NULL,
+  `fournisseur` varchar(191) NOT NULL,
+  `ncc_fournisseur` varchar(30) DEFAULT NULL,
+  `numero_facture_fne` varchar(80) DEFAULT NULL,
+  `categorie` varchar(191) NOT NULL DEFAULT 'Fournitures & Services',
+  `montant_ht` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `taux_tva` decimal(5,2) NOT NULL DEFAULT 18.00,
+  `montant_tva` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `montant_ttc` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `expenses_company_id_index` (`company_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `failed_jobs`
 --
 
@@ -284,7 +309,7 @@ CREATE TABLE IF NOT EXISTS `migrations` (
   `migration` varchar(191) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
 -- Déchargement des données de la table `migrations`
@@ -304,7 +329,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (11, '2026_12_31_101216_create_employees_table', 4),
 (12, '2026_12_31_101217_create_payslips_table', 4),
 (13, '2026_12_31_101218_create_tenders_table', 4),
-(14, '2026_12_31_101219_create_tender_documents_table', 4);
+(14, '2026_12_31_101219_create_tender_documents_table', 4),
+(15, '2026_12_31_105515_create_expenses_table', 5);
 
 -- --------------------------------------------------------
 
@@ -492,7 +518,7 @@ CREATE TABLE IF NOT EXISTS `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('h1JRNjac4SJttEzPYVVeEvUBDNkRi7au1Q7suTlU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJUYVV4NjJ3VHFTUTZXSERFUVlMWFI5eFpnaVBvVFY3Sk5PYU9kOVJCIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9wYWllIiwicm91dGUiOiJwYXlyb2xsLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiNThkMDU3OWVhNTRkMjNjODMxYmZmNGVkNzk2NTBkNzdiYzhjZWQyYjdhNzRlZTdjYTgwY2YwMTU2OWZmZmVkYiJ9', 1798715626);
+('h1JRNjac4SJttEzPYVVeEvUBDNkRi7au1Q7suTlU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJUYVV4NjJ3VHFTUTZXSERFUVlMWFI5eFpnaVBvVFY3Sk5PYU9kOVJCIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9kZXBlbnNlcy10dmEiLCJyb3V0ZSI6ImV4cGVuc2VzLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiNThkMDU3OWVhNTRkMjNjODMxYmZmNGVkNzk2NTBkNzdiYzhjZWQyYjdhNzRlZTdjYTgwY2YwMTU2OWZmZmVkYiJ9', 1798715994);
 
 -- --------------------------------------------------------
 
