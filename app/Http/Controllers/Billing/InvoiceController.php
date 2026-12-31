@@ -131,4 +131,47 @@ class InvoiceController extends Controller
 
         return $pdf->stream($invoice->numero_interne . '.pdf');
     }
+
+    public function payMobileMoney(Invoice $invoice, \App\Services\MobileMoneyService $momoService)
+    {
+        if ($invoice->statut_paiement === 'payee') {
+            return back()->with('error', 'Cette facture est déjà réglée.');
+        }
+
+        $result = $momoService->initiatePayment($invoice);
+
+        if (!$result['success']) {
+            return back()->with('error', $result['message']);
+        }
+
+        if (!empty($result['simulated'])) {
+            return back()->with('success', $result['message']);
+        }
+
+        return redirect()->away($result['payment_url']);
+    }
+
+    public function cinetpayNotify(Request $request)
+    {
+        // Webhook appelé automatiquement par CinetPay après validation Wave / OM / MTN
+        $transId = $request->input('cpm_trans_id');
+        if ($transId && str_starts_with($transId, 'IVO-')) {
+            $parts = explode('-', $transId);
+            $invoiceId = $parts[1] ?? null;
+
+            if ($invoiceId && $invoice = Invoice::find($invoiceId)) {
+                $invoice->update([
+                    'montant_paye'    => $invoice->total_ttc,
+                    'statut_paiement' => 'payee',
+                    'mode_paiement'   => 'mobile_money',
+                ]);
+            }
+        }
+
+        return response()->json(['status' => 'ok']);
+    }
+
+
+
+
 }

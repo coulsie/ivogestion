@@ -4,14 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ Auth::user()->company->raison_sociale ?? 'IvoGestion' }} — Gestion SaaS Côte d'Ivoire</title>
+    <title>@yield('title', Auth::user()->company->raison_sociale ?? 'IvoGestion')</title>
 
-    <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <link href="https://jsdelivr.net" rel="stylesheet">
-
-    <!-- Alpine.js -->
-    <script defer src="https://jsdelivr.net"></script>
+    <!-- Chargement local de Bootstrap 5, Bootstrap Icons & Alpine.js via Vite -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         body {
@@ -143,7 +139,9 @@
             min-height: 82vh;
         }
     </style>
+    @stack('styles')
 </head>
+
 <body>
 
     <!-- Barre supérieure -->
@@ -223,24 +221,40 @@
                                 <i class="bi bi-people-fill text-purple"></i> Clients (B2B / B2C)
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('expenses.*') ? 'active' : '' }}" href="{{ route('expenses.index') }}">
+                                <i class="bi bi-calculator-fill text-orange"></i> Dépenses & TVA DGI
+                            </a>
+                        </li>
+
                     </ul>
 
                     <div class="sidebar-heading bg-light-amber">Paie & Marchés</div>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="opacity-75 nav-link disabled" href="#">
-                                <i class="bi bi-person-badge-fill text-orange"></i> Paie & CNPS / ITS
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="opacity-75 nav-link disabled" href="#">
-                                <i class="bi bi-briefcase-fill text-amber"></i> Marchés SIGOMAP
-                            </a>
-                        </li>
-                    </ul>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('payroll.*') ? 'active' : '' }}" href="{{ route('payroll.index') }}">
+                                    <i class="bi bi-person-badge-fill text-orange"></i> Paie & CNPS / ITS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('tenders.*') ? 'active' : '' }}" href="{{ route('tenders.index') }}">
+                                    <i class="bi bi-briefcase-fill text-amber"></i> Marchés SIGOMAP
+                                </a>
+                            </li>
+                        </ul>
 
                     <div class="sidebar-heading bg-light-slate">Configuration</div>
                     <ul class="nav flex-column">
+
+                        @role('super-admin')
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('superadmin.*') ? 'active' : '' }}" href="{{ route('superadmin.companies.index') }}">
+                                    <i class="bi bi-cpu-fill text-warning"></i> Abonnés SaaS (Éditeur)
+                                </a>
+                            </li>
+                        @endrole
+
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('settings.company.*') ? 'active' : '' }}" href="{{ route('settings.company.edit') }}">
                                 <i class="bi bi-sliders text-indigo"></i> Entreprise & API FNE
@@ -256,17 +270,27 @@
                         </li>
                     </ul>
 
+                    <div class="p-3 mx-2 mt-4 text-center rounded-3" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 1px solid #e2e8f0;">
+                        <div class="text-uppercase text-muted" style="font-size: 0.65rem; letter-spacing: 0.8px;">Édité & Propulsé par</div>
+                        <div class="mt-1 fw-bold text-indigo" style="font-size: 0.8rem;">
+                            <i class="bi bi-cpu-fill text-warning me-1"></i>WILENI & CO TECHNOLOGIE
+                        </div>
+                        <div class="text-muted" style="font-size: 0.68rem;">Abidjan, Côte d'Ivoire</div>
+                    </div>
+
+
                 </div>
             </nav>
 
             <!-- Contenu Principal -->
+                       <!-- Contenu Principal -->
             <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
                 <div class="main-card-container">
-                    @isset($header)
+                    @hasSection('header')
                         <div class="flex-wrap pb-3 mb-4 d-flex justify-content-between flex-md-nowrap align-items-center border-bottom">
-                            {{ $header }}
+                            @yield('header')
                         </div>
-                    @endisset
+                    @endif
 
                     @if(session('success'))
                         <div class="border-0 shadow-sm alert alert-success alert-dismissible fade show" role="alert">
@@ -292,13 +316,17 @@
                         </div>
                     @endif
 
-                    {{ $slot }}
+                    @yield('content')
                 </div>
-            </main>
+
+                <!-- Pied de page Éditeur -->
+                <footer class="pb-2 mt-4 text-center text-muted small">
+                    &copy; {{ date('Y') }} <strong>IvoGestion</strong> — Solution éditée par <strong>WILENI & CO TECHNOLOGIE</strong> (Côte d'Ivoire). Tous droits réservés.
+                </footer>
+                       </main>
         </div>
     </div>
 
-    <!-- Bootstrap 5.3.3 JS Bundle -->
-    <script src="https://jsdelivr.net"></script>
+    @stack('scripts')
 </body>
 </html>
