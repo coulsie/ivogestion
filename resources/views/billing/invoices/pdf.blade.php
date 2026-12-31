@@ -101,7 +101,7 @@
         @if($invoice->company->rib)
             Règlement par virement : {{ $invoice->company->banque }} — RIB : {{ $invoice->company->rib }}<br>
         @endif
-        {{ $invoice->company->raison_sociale }} • NCC : {{ $invoice->company->ncc }} • Généré par IvoGestion
+        {{ $invoice->company->raison_sociale }} • NCC : {{ $invoice->company->ncc }} • Généré via <strong>IvoGestion</strong> (Éditeur : <strong>WILENI & CO TECHNOLOGIE</strong>)
     </div>
 </body>
 </html>

@@ -1,51 +1,79 @@
-<x-app-layout>
-    <x-slot name="header">
-        <div class="d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-receipt-cutoff me-2 text-primary"></i>Factures & Certification FNE (DGI)</h5>
-            <a href="{{ route('invoices.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Nouvelle Facture</a>
-        </div>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="card border-0 shadow-sm">
+@section('title', 'Factures FNE - IvoGestion')
+
+@section('header')
+    <h5 class="mb-0 fw-bold text-dark">
+        <i class="bi bi-receipt-cutoff text-emerald me-2"></i>Factures & Certification FNE (DGI)
+    </h5>
+    <a href="{{ route('invoices.create') }}" class="shadow-sm btn btn-primary btn-sm fw-semibold">
+        <i class="bi bi-plus-lg me-1"></i> Nouvelle Facture
+    </a>
+@endsection
+
+@section('content')
+    <div class="border-0 shadow-sm card">
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+            <table class="table mb-0 align-middle table-hover">
+                <thead class="table-dark">
                     <tr>
                         <th>N° Interne</th>
                         <th>Date</th>
                         <th>Client</th>
+                        <th class="text-end">Montant HT</th>
                         <th class="text-end">Total TTC</th>
-                        <th class="text-center">Statut FNE (DGI)</th>
+                        <th class="text-center">Certification DGI</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($invoices as $inv)
                         <tr>
-                            <td class="fw-bold">{{ $inv->numero_interne }}</td>
-                            <td>{{ $inv->date_emission->format('d/m/Y') }}</td>
-                            <td>{{ $inv->client->nom }} <span class="badge bg-light text-dark border">{{ $inv->client->type_client }}</span></td>
-                            <td class="text-end fw-bold">{{ number_format($inv->total_ttc, 0, ',', ' ') }} FCFA</td>
+                            <td class="fw-bold text-primary">{{ $inv->numero_interne }}</td>
+                            <td class="small">{{ $inv->date_emission->format('d/m/Y') }}</td>
+                            <td>
+                                <div class="fw-semibold text-dark">{{ $inv->client->nom }}</div>
+                                <span class="border badge bg-light text-secondary">{{ $inv->client->type_client }}</span>
+                            </td>
+                            <td class="text-end text-muted">{{ number_format($inv->total_ht, 0, ',', ' ') }} FCFA</td>
+                            <td class="text-end fw-bold text-dark">{{ number_format($inv->total_ttc, 0, ',', ' ') }} FCFA</td>
                             <td class="text-center">
                                 @if($inv->fne_status === 'certifiee')
-                                    <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Certifiée ({{ $inv->fne_reference }})</span>
+                                    <span class="px-3 py-2 badge bg-success rounded-pill">
+                                        <i class="bi bi-patch-check-fill me-1"></i>{{ $inv->fne_reference }}
+                                    </span>
                                 @elseif($inv->fne_status === 'erreur')
-                                    <span class="badge bg-danger">Erreur FNE</span>
+                                    <span class="px-3 py-2 badge bg-danger rounded-pill">
+                                        <i class="bi bi-exclamation-circle me-1"></i>Erreur FNE
+                                    </span>
                                 @else
-                                    <span class="badge bg-warning text-dark">Brouillon</span>
+                                    <span class="px-3 py-2 badge bg-warning text-dark rounded-pill">
+                                        <i class="bi bi-clock me-1"></i>Brouillon
+                                    </span>
                                 @endif
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('invoices.show', $inv) }}" class="btn btn-sm btn-outline-primary">Ouvrir</a>
-                                <a href="{{ route('invoices.pdf', $inv) }}" target="_blank" class="btn btn-sm btn-outline-dark"><i class="bi bi-file-pdf"></i> PDF</a>
+                                <a href="{{ route('invoices.show', $inv) }}" class="btn btn-sm btn-outline-primary fw-semibold">
+                                    <i class="bi bi-eye me-1"></i>Ouvrir
+                                </a>
+                                <a href="{{ route('invoices.pdf', $inv) }}" target="_blank" class="btn btn-sm btn-outline-dark" title="Imprimer PDF">
+                                    <i class="bi bi-file-earmark-pdf-fill text-danger"></i> PDF
+                                </a>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="text-center py-4 text-muted">Aucune facture émise pour le moment.</td></tr>
+                        <tr>
+                            <td colspan="7" class="py-5 text-center text-muted">
+                                <i class="mb-2 opacity-50 bi bi-receipt fs-1 d-block"></i>
+                                Aucune facture émise. Cliquez sur <strong>« Nouvelle Facture »</strong> pour commencer.
+                            </td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-white">{{ $invoices->links() }}</div>
+        @if($invoices->hasPages())
+            <div class="bg-white card-footer">{{ $invoices->links() }}</div>
+        @endif
     </div>
-</x-app-layout>
+@endsection

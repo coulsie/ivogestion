@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3307
--- Généré le : mer. 30 déc. 2026 à 15:31
+-- Généré le : jeu. 31 déc. 2026 à 11:14
 -- Version du serveur : 11.4.9-MariaDB
 -- Version de PHP : 8.3.28
 
@@ -119,6 +119,33 @@ CREATE TABLE IF NOT EXISTS `companies` (
 
 INSERT INTO `companies` (`id`, `raison_sociale`, `sigle`, `forme_juridique`, `ncc`, `rccm`, `numero_cnps`, `regime_imposition`, `centre_impots`, `code_sigomap`, `telephone`, `email`, `ville`, `adresse`, `banque`, `rib`, `logo_path`, `fne_mode`, `fne_api_key`, `fne_actif`, `plan_abonnement`, `abonnement_expire_le`, `is_active`, `created_at`, `updated_at`) VALUES
 (1, 'IVOIRE TECH & SERVICES SARL', 'ITS-CI', 'SARL', '2408915K', 'CI-ABJ-03-2024-B12-00458', '389451', 'RSI', 'DGE / Cocody-Riviera', 'SIG-2024-8891', '+225 27 22 44 55 66', 'contact@ivoiretech.ci', 'Abidjan - Cocody', 'Riviera Palmeraie, Rue Ministre', 'NSIA Banque CI', 'CI042 01001 012345678901 45', NULL, 'sandbox', NULL, 1, 'entreprise', '2027-12-30', 1, '2026-12-30 14:57:42', '2026-12-30 14:57:42');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `employees`
+--
+
+DROP TABLE IF EXISTS `employees`;
+CREATE TABLE IF NOT EXISTS `employees` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_id` bigint(20) UNSIGNED NOT NULL,
+  `matricule` varchar(30) NOT NULL,
+  `nom_complet` varchar(191) NOT NULL,
+  `poste` varchar(191) NOT NULL,
+  `numero_cnps` varchar(30) DEFAULT NULL,
+  `type_contrat` varchar(20) NOT NULL DEFAULT 'CDI',
+  `date_embauche` date DEFAULT NULL,
+  `parts_fiscales` decimal(3,1) NOT NULL DEFAULT 1.0,
+  `salaire_base` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `sursalaire` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `prime_transport` decimal(15,2) NOT NULL DEFAULT 30000.00,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `employees_company_id_index` (`company_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -257,7 +284,7 @@ CREATE TABLE IF NOT EXISTS `migrations` (
   `migration` varchar(191) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
 -- Déchargement des données de la table `migrations`
@@ -273,7 +300,11 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (7, '2026_12_30_145812_create_clients_table', 3),
 (8, '2026_12_30_145813_create_products_table', 3),
 (9, '2026_12_30_145814_create_invoices_table', 3),
-(10, '2026_12_30_145815_create_invoice_items_table', 3);
+(10, '2026_12_30_145815_create_invoice_items_table', 3),
+(11, '2026_12_31_101216_create_employees_table', 4),
+(12, '2026_12_31_101217_create_payslips_table', 4),
+(13, '2026_12_31_101218_create_tenders_table', 4),
+(14, '2026_12_31_101219_create_tender_documents_table', 4);
 
 -- --------------------------------------------------------
 
@@ -325,6 +356,33 @@ CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
   `token` varchar(191) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`email`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `payslips`
+--
+
+DROP TABLE IF EXISTS `payslips`;
+CREATE TABLE IF NOT EXISTS `payslips` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_id` bigint(20) UNSIGNED NOT NULL,
+  `employee_id` bigint(20) UNSIGNED NOT NULL,
+  `periode` varchar(20) NOT NULL,
+  `salaire_brut_imposable` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `prime_transport` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `cnps_salarie` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `its_retenu` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `cnps_patronal` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `fdfp_patronal` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `net_a_payer` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `statut` varchar(20) NOT NULL DEFAULT 'valide',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `payslips_company_id_index` (`company_id`),
+  KEY `payslips_employee_id_index` (`employee_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- --------------------------------------------------------
@@ -427,6 +485,56 @@ CREATE TABLE IF NOT EXISTS `sessions` (
   PRIMARY KEY (`id`),
   KEY `sessions_user_id_index` (`user_id`),
   KEY `sessions_last_activity_index` (`last_activity`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `sessions`
+--
+
+INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('h1JRNjac4SJttEzPYVVeEvUBDNkRi7au1Q7suTlU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJUYVV4NjJ3VHFTUTZXSERFUVlMWFI5eFpnaVBvVFY3Sk5PYU9kOVJCIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9wYWllIiwicm91dGUiOiJwYXlyb2xsLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiNThkMDU3OWVhNTRkMjNjODMxYmZmNGVkNzk2NTBkNzdiYzhjZWQyYjdhNzRlZTdjYTgwY2YwMTU2OWZmZmVkYiJ9', 1798715626);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `tenders`
+--
+
+DROP TABLE IF EXISTS `tenders`;
+CREATE TABLE IF NOT EXISTS `tenders` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_id` bigint(20) UNSIGNED NOT NULL,
+  `reference_sigomap` varchar(80) NOT NULL,
+  `autorite_contractante` varchar(191) NOT NULL,
+  `objet` varchar(191) NOT NULL,
+  `montant_offre` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `caution_soumission` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `date_limite_depot` date NOT NULL,
+  `statut` varchar(30) NOT NULL DEFAULT 'en_preparation',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `tenders_company_id_index` (`company_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `tender_documents`
+--
+
+DROP TABLE IF EXISTS `tender_documents`;
+CREATE TABLE IF NOT EXISTS `tender_documents` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `company_id` bigint(20) UNSIGNED NOT NULL,
+  `type_piece` varchar(191) NOT NULL,
+  `numero_piece` varchar(80) DEFAULT NULL,
+  `date_delivrance` date DEFAULT NULL,
+  `date_expiration` date NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `tender_documents_company_id_index` (`company_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- --------------------------------------------------------
