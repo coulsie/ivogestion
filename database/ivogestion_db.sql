@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3307
--- Généré le : jeu. 31 déc. 2026 à 11:20
+-- Généré le : jeu. 31 déc. 2026 à 11:44
 -- Version du serveur : 11.4.9-MariaDB
 -- Version de PHP : 8.3.28
 
@@ -74,7 +74,16 @@ CREATE TABLE IF NOT EXISTS `clients` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `clients_company_id_index` (`company_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `clients`
+--
+
+INSERT INTO `clients` (`id`, `company_id`, `type_client`, `nom`, `ncc`, `rccm`, `telephone`, `email`, `ville`, `adresse`, `exonere_tva`, `created_at`, `updated_at`) VALUES
+(1, 1, 'B2B', 'SOCIÉTÉ IVOIRIENNE DE BTP (SIBTP)', '1904521M', NULL, '+225 27 21 33 44 55', 'compta@sibtp.ci', 'Abidjan', 'Abidjan - Zone 4', 0, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, 'B2G', 'MINISTÈRE DE L\'ÉQUIPEMENT ET DE L\'ENTRETIEN ROUTIER', NULL, NULL, '+225 27 20 21 00 00', NULL, 'Abidjan', 'Abidjan - Plateau', 0, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(3, 1, 'B2C', 'KONAN Yao Serge', NULL, NULL, '+225 07 08 11 22 33', NULL, 'Abidjan', 'Abidjan - Cocody Angré', 0, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -111,14 +120,15 @@ CREATE TABLE IF NOT EXISTS `companies` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `companies_ncc_unique` (`ncc`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
 -- Déchargement des données de la table `companies`
 --
 
 INSERT INTO `companies` (`id`, `raison_sociale`, `sigle`, `forme_juridique`, `ncc`, `rccm`, `numero_cnps`, `regime_imposition`, `centre_impots`, `code_sigomap`, `telephone`, `email`, `ville`, `adresse`, `banque`, `rib`, `logo_path`, `fne_mode`, `fne_api_key`, `fne_actif`, `plan_abonnement`, `abonnement_expire_le`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 'IVOIRE TECH & SERVICES SARL', 'ITS-CI', 'SARL', '2408915K', 'CI-ABJ-03-2024-B12-00458', '389451', 'RSI', 'DGE / Cocody-Riviera', 'SIG-2024-8891', '+225 27 22 44 55 66', 'contact@ivoiretech.ci', 'Abidjan - Cocody', 'Riviera Palmeraie, Rue Ministre', 'NSIA Banque CI', 'CI042 01001 012345678901 45', NULL, 'sandbox', NULL, 1, 'entreprise', '2027-12-30', 1, '2026-12-30 14:57:42', '2026-12-30 14:57:42');
+(1, 'IVOIRE TECH & SERVICES SARL', 'ITS-CI', 'SARL', '2408915K', 'CI-ABJ-03-2024-B12-00458', '389451', 'RSI', 'DGE / Cocody-Riviera', 'SIG-2024-8891', '+225 27 22 44 55 66', 'contact@ivoiretech.ci', 'Abidjan - Cocody', 'Riviera Palmeraie, Rue Ministre', 'NSIA Banque CI', 'CI042 01001 012345678901 45', NULL, 'sandbox', NULL, 1, 'entreprise', '2027-12-30', 1, '2026-12-30 14:57:42', '2026-12-30 14:57:42'),
+(2, 'LAGUNE LOGISTIQUE & TRANSIT SA', 'LLT SA', 'SARL', '2207845B', NULL, NULL, 'RNI', NULL, NULL, NULL, NULL, 'Abidjan - Treichville', NULL, NULL, NULL, NULL, 'sandbox', NULL, 0, 'pro', '2027-08-31', 1, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -145,7 +155,15 @@ CREATE TABLE IF NOT EXISTS `employees` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `employees_company_id_index` (`company_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `employees`
+--
+
+INSERT INTO `employees` (`id`, `company_id`, `matricule`, `nom_complet`, `poste`, `numero_cnps`, `type_contrat`, `date_embauche`, `parts_fiscales`, `salaire_base`, `sursalaire`, `prime_transport`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 1, 'EMP-001', 'KOUASSI Jean-Marc', 'Ingénieur Réseaux & Cloud', '1458963210', 'CDI', NULL, 2.0, 450000.00, 100000.00, 30000.00, 1, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, 'EMP-002', 'TRAORÉ Aminata', 'Responsable Administrative & Financière', '1458963211', 'CDI', NULL, 1.5, 400000.00, 50000.00, 30000.00, 1, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -170,7 +188,15 @@ CREATE TABLE IF NOT EXISTS `expenses` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `expenses_company_id_index` (`company_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `expenses`
+--
+
+INSERT INTO `expenses` (`id`, `company_id`, `date_depense`, `fournisseur`, `ncc_fournisseur`, `numero_facture_fne`, `categorie`, `montant_ht`, `taux_tva`, `montant_tva`, `montant_ttc`, `created_at`, `updated_at`) VALUES
+(1, 1, '2026-12-31', 'CIE (Compagnie Ivoirienne d\'Électricité)', '0100045B', 'FNE-CIE-2026-1024', 'Loyer & Charges (CIE/SODECI)', 350000.00, 18.00, 63000.00, 413000.00, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, '2026-12-31', 'ORANGE CÔTE D\'IVOIRE', '9504120K', 'FNE-OCI-2026-5591', 'Télécoms & Internet', 150000.00, 18.00, 27000.00, 177000.00, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -229,7 +255,15 @@ CREATE TABLE IF NOT EXISTS `invoices` (
   KEY `invoices_company_id_index` (`company_id`),
   KEY `invoices_client_id_index` (`client_id`),
   KEY `invoices_user_id_index` (`user_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `invoices`
+--
+
+INSERT INTO `invoices` (`id`, `company_id`, `client_id`, `user_id`, `numero_interne`, `type_facture`, `parent_invoice_id`, `date_emission`, `date_echeance`, `total_ht`, `total_remise`, `total_tva`, `airsi_montant`, `total_ttc`, `montant_paye`, `statut_paiement`, `mode_paiement`, `fne_status`, `fne_reference`, `fne_sticker_id`, `fne_token`, `fne_certified_at`, `fne_error_message`, `notes`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, 1, 'FAC-2026-0001', 'vente', NULL, '2026-12-31', '2027-01-30', 2500000.00, 0.00, 450000.00, 0.00, 2950000.00, 2950000.00, 'payee', 'virement', 'certifiee', 'FNE-CI-2026-884920A', 'STK-994821', 'https://dgi.gouv.ci', '2026-12-31 11:42:42', NULL, NULL, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, 2, 1, 'FAC-2026-0002', 'vente', NULL, '2026-12-31', '2027-02-14', 1200000.00, 0.00, 216000.00, 0.00, 1416000.00, 0.00, 'impayee', 'virement', 'brouillon', NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -255,7 +289,15 @@ CREATE TABLE IF NOT EXISTS `invoice_items` (
   PRIMARY KEY (`id`),
   KEY `invoice_items_invoice_id_index` (`invoice_id`),
   KEY `invoice_items_product_id_index` (`product_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `invoice_items`
+--
+
+INSERT INTO `invoice_items` (`id`, `invoice_id`, `product_id`, `designation`, `quantite`, `prix_unitaire_ht`, `remise_pourcent`, `taux_tva`, `montant_ht`, `montant_tva`, `montant_ttc`, `created_at`, `updated_at`) VALUES
+(1, 1, NULL, 'Déploiement infrastructure réseau & serveurs', 1.00, 2500000.00, 0.00, 18.00, 2500000.00, 450000.00, 2950000.00, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 2, NULL, 'Maintenance annuelle parc informatique', 1.00, 1200000.00, 0.00, 18.00, 1200000.00, 216000.00, 1416000.00, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -368,7 +410,10 @@ CREATE TABLE IF NOT EXISTS `model_has_roles` (
 
 INSERT INTO `model_has_roles` (`role_id`, `model_type`, `model_id`) VALUES
 (1, 'App\\Models\\User', 1),
-(2, 'App\\Models\\User', 1);
+(2, 'App\\Models\\User', 1),
+(2, 'App\\Models\\User', 4),
+(3, 'App\\Models\\User', 2),
+(4, 'App\\Models\\User', 3);
 
 -- --------------------------------------------------------
 
@@ -409,7 +454,14 @@ CREATE TABLE IF NOT EXISTS `payslips` (
   PRIMARY KEY (`id`),
   KEY `payslips_company_id_index` (`company_id`),
   KEY `payslips_employee_id_index` (`employee_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `payslips`
+--
+
+INSERT INTO `payslips` (`id`, `company_id`, `employee_id`, `periode`, `salaire_brut_imposable`, `prime_transport`, `cnps_salarie`, `its_retenu`, `cnps_patronal`, `fdfp_patronal`, `net_a_payer`, `statut`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, '2026-12', 550000.00, 30000.00, 34650.00, 80500.00, 47775.00, 6600.00, 464850.00, 'valide', '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -518,7 +570,7 @@ CREATE TABLE IF NOT EXISTS `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('h1JRNjac4SJttEzPYVVeEvUBDNkRi7au1Q7suTlU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJUYVV4NjJ3VHFTUTZXSERFUVlMWFI5eFpnaVBvVFY3Sk5PYU9kOVJCIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9kZXBlbnNlcy10dmEiLCJyb3V0ZSI6ImV4cGVuc2VzLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiNThkMDU3OWVhNTRkMjNjODMxYmZmNGVkNzk2NTBkNzdiYzhjZWQyYjdhNzRlZTdjYTgwY2YwMTU2OWZmZmVkYiJ9', 1798715994);
+('h1JRNjac4SJttEzPYVVeEvUBDNkRi7au1Q7suTlU', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJUYVV4NjJ3VHFTUTZXSERFUVlMWFI5eFpnaVBvVFY3Sk5PYU9kOVJCIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9wYXJhbWV0cmVzXC91dGlsaXNhdGV1cnMiLCJyb3V0ZSI6InNldHRpbmdzLnVzZXJzLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfd2ViIjoiNThkMDU3OWVhNTRkMjNjODMxYmZmNGVkNzk2NTBkNzdiYzhjZWQyYjdhNzRlZTdjYTgwY2YwMTU2OWZmZmVkYiJ9', 1798717114);
 
 -- --------------------------------------------------------
 
@@ -541,7 +593,15 @@ CREATE TABLE IF NOT EXISTS `tenders` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `tenders_company_id_index` (`company_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `tenders`
+--
+
+INSERT INTO `tenders` (`id`, `company_id`, `reference_sigomap`, `autorite_contractante`, `objet`, `montant_offre`, `caution_soumission`, `date_limite_depot`, `statut`, `created_at`, `updated_at`) VALUES
+(1, 1, 'AO-2026-045-MEER', 'Ministère de l\'Équipement et de l\'Entretien Routier', 'Fourniture et installation de matériels informatiques', 28500000.00, 500000.00, '2027-01-12', 'en_preparation', '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, 'AO-2026-019-SODECI', 'SODECI', 'Maintenance applicative et sécurité', 14200000.00, 250000.00, '2026-12-21', 'attribue', '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -561,7 +621,15 @@ CREATE TABLE IF NOT EXISTS `tender_documents` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `tender_documents_company_id_index` (`company_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `tender_documents`
+--
+
+INSERT INTO `tender_documents` (`id`, `company_id`, `type_piece`, `numero_piece`, `date_delivrance`, `date_expiration`, `created_at`, `updated_at`) VALUES
+(1, 1, 'Attestation de Régularité Fiscale (DGI)', 'DGI-ARF-2026-4412', NULL, '2027-02-14', '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(2, 1, 'Attestation de Mise à Jour CNPS', 'CNPS-2026-9901', NULL, '2027-01-09', '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 
 -- --------------------------------------------------------
 
@@ -585,14 +653,17 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   KEY `users_company_id_index` (`company_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
 -- Déchargement des données de la table `users`
 --
 
 INSERT INTO `users` (`id`, `company_id`, `name`, `email`, `fonction`, `email_verified_at`, `password`, `is_active`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Administrateur IvoGestion', 'admin@ivogestion.ci', 'Directeur Général', NULL, '$2y$12$JSezGCMdX053/RitSZJZue5jItAno4R.phaAiWi.XqY8SVv4IUxx6', 1, NULL, '2026-12-30 14:57:43', '2026-12-30 14:57:43');
+(1, 1, 'Administrateur IvoGestion', 'admin@ivogestion.ci', 'Directeur Général', NULL, '$2y$12$JSezGCMdX053/RitSZJZue5jItAno4R.phaAiWi.XqY8SVv4IUxx6', 1, NULL, '2026-12-30 14:57:43', '2026-12-30 14:57:43'),
+(2, 1, 'KOUADIO Akissi Mireille', 'compta@ivogestion.ci', 'Chef Comptable', NULL, '$2y$12$VkbC1.Zf7UvCxptUCf0/6.2xoGMzW4vTbJpPeoLWhf527o4cXSyEu', 1, NULL, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(3, 1, 'BAMBA Sekou', 'rh@ivogestion.ci', 'Responsable RH & Paie', NULL, '$2y$12$zZT3gpCgh.j4W34hKrQM7.FjP5ggR/PsBcR4UfTPG6tFrnINGfQGy', 1, NULL, '2026-12-31 11:42:42', '2026-12-31 11:42:42'),
+(4, 2, 'N\'GUESSAN Patrick', 'dg@lagunelogistique.ci', 'Directeur Général', NULL, '$2y$12$VE.w22xGEmBWpq2Mf7zQdOTZqxl8Igo6L8o5GL.GrOdA41ClbailS', 1, NULL, '2026-12-31 11:42:42', '2026-12-31 11:42:42');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

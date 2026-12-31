@@ -4,6 +4,7 @@ use App\Http\Controllers\Billing\ClientController;
 use App\Http\Controllers\Billing\ExpenseController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Core\CompanySettingsController;
+use App\Http\Controllers\Core\CompanyUserController;
 use App\Http\Controllers\Core\SuperAdminController;
 use App\Http\Controllers\Payroll\PayrollController;
 use App\Http\Controllers\ProfileController;
@@ -32,10 +33,16 @@ Route::middleware('auth')->group(function () {
     Route::put('/parametres/entreprise', [CompanySettingsController::class, 'update'])->name('settings.company.update');
     Route::post('/parametres/entreprise/test-fne', [CompanySettingsController::class, 'testFne'])->name('settings.company.test-fne');
 
-    // Module 1 : Clients, Facturation FNE & Dépenses TVA
+    // Gestion des utilisateurs de l'entreprise
+    Route::get('/parametres/utilisateurs', [CompanyUserController::class, 'index'])->name('settings.users.index');
+    Route::post('/parametres/utilisateurs', [CompanyUserController::class, 'store'])->name('settings.users.store');
+    Route::put('/parametres/utilisateurs/{user}', [CompanyUserController::class, 'update'])->name('settings.users.update');
+
+    // Module 1 : Clients, Facturation FNE, Encaissement Mobile Money & Dépenses TVA
     Route::resource('clients', ClientController::class)->only(['index', 'store', 'destroy']);
     Route::resource('invoices', InvoiceController::class)->only(['index', 'create', 'store', 'show']);
     Route::post('/invoices/{invoice}/certify', [InvoiceController::class, 'certify'])->name('invoices.certify');
+    Route::post('/invoices/{invoice}/pay-momo', [InvoiceController::class, 'payMobileMoney'])->name('invoices.pay-momo');
     Route::get('/invoices/{invoice}/pdf', [InvoiceController::class, 'pdf'])->name('invoices.pdf');
     Route::get('/depenses-tva', [ExpenseController::class, 'index'])->name('expenses.index');
     Route::post('/depenses-tva', [ExpenseController::class, 'store'])->name('expenses.store');
@@ -54,12 +61,11 @@ Route::middleware('auth')->group(function () {
     // Espace Super-Admin Éditeur (WILENI & CO TECHNOLOGIE)
     Route::get('/superadmin/entreprises', [SuperAdminController::class, 'index'])->name('superadmin.companies.index');
     Route::post('/superadmin/entreprises', [SuperAdminController::class, 'store'])->name('superadmin.companies.store');
+    Route::put('/superadmin/entreprises/{company}', [SuperAdminController::class, 'update'])->name('superadmin.companies.update');
     Route::patch('/superadmin/entreprises/{company}/toggle', [SuperAdminController::class, 'toggleStatus'])->name('superadmin.companies.toggle');
+});
 
-    Route::post('/invoices/{invoice}/pay-momo', [InvoiceController::class, 'payMobileMoney'])->name('invoices.pay-momo');
-    });
+// Webhook externe CinetPay (doit rester hors auth)
+Route::post('/webhooks/cinetpay', [InvoiceController::class, 'cinetpayNotify'])->name('payments.cinetpay.notify');
 
 require __DIR__.'/auth.php';
-
-
-Route::post('/webhooks/cinetpay', [InvoiceController::class, 'cinetpayNotify'])->name('payments.cinetpay.notify');

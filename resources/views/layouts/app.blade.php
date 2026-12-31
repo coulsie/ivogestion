@@ -260,6 +260,12 @@
                                 <i class="bi bi-sliders text-indigo"></i> Entreprise & API FNE
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('settings.users.*') ? 'active' : '' }}" href="{{ route('settings.users.index') }}">
+                                <i class="bi bi-people-fill text-teal"></i> Utilisateurs & Rôles
+                            </a>
+                        </li>
+
                         <li class="px-2 mt-3 nav-item">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
